@@ -1,0 +1,12 @@
+{
+  "postgres": {
+    "url": "jdbc:postgresql://localhost:5432/nombre_de_tu_bd",
+    "user": "tu_usuario",
+    "password": "tu_contraseña"
+  },
+  "sqlite": {
+    "url": "jdbc:sqlite:test.db",
+    "user": "",
+    "password": ""
+  }
+}

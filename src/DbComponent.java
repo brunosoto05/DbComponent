@@ -13,7 +13,7 @@ public class DbComponent<T extends IAdapter> {
     private String user;
     private String password;
     private static final int DEFAULT_POOL_SIZE = 5;
-    private static final String QUERIES_PATH = "queries.json";
+    private static final String QUERIES_PATH = "src/queries.json";
 
     public DbComponent(Class<T> adapterClass, String url, String user, String password) {
         this.url = url;
