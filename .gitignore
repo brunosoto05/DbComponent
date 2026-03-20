@@ -1,0 +1,15 @@
+# Credenciales - nunca subir
+config.json
+
+# Compilados
+bin/
+*.class
+
+# Base de datos SQLite generada
+*.db
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
