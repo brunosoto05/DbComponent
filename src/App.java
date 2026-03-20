@@ -13,6 +13,7 @@ public class App {
 
         testPostgres();
         testSQLite();
+        testMysql();
     }
 
     private static void testPostgres() {
@@ -130,4 +131,46 @@ public class App {
             System.err.println("Error preparando SQLite: " + e.getMessage());
         }
     }
+
+    private static void testMysql() {
+    System.out.println("--- Probando con MySQL ---");
+    System.out.println();
+
+    DbComponent<MysqlAdapter> db = new DbComponent<>(
+        MysqlAdapter.class,
+        "jdbc:mysql://localhost:3306/nombre_de_tu_bd",
+        "root",
+        "tu_contraseña"
+    );
+
+    try {
+        // Query básica
+        System.out.println("Ejecutando getAllGames...");
+        List<Map<String, Object>> games = (List<Map<String, Object>>) db.query("getAllGames");
+        System.out.println("Juegos encontrados: " + games.size());
+        for (Map<String, Object> game : games) {
+            System.out.println("  " + game);
+        }
+        System.out.println();
+
+        // Contar registros
+        System.out.println("Ejecutando getGameCount...");
+        List<Map<String, Object>> count = (List<Map<String, Object>>) db.query("getGameCount");
+        System.out.println("Resultado: " + count.get(0));
+        System.out.println();
+
+        // Transacción
+        System.out.println("Ejecutando transaccion...");
+        Object transResult = db.transaction(new String[]{"insertGame", "getAllGames"});
+        System.out.println("Transaccion exitosa: " + transResult);
+        System.out.println();
+
+    } catch (Exception e) {
+        System.err.println("Error en prueba MySQL: " + e.getMessage());
+    } finally {
+        db.shutdown();
+        System.out.println("Pool MySQL cerrado.");
+        System.out.println();
+    }
+}
 }
