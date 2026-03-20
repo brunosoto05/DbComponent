@@ -1,0 +1,7 @@
+{
+  "getAllGames": "SELECT * FROM juegos",
+  "getGameById": "SELECT * FROM juegos WHERE id = 1",
+  "getGamesByPlatform": "SELECT * FROM juegos WHERE plataforma = 'PC'",
+  "insertGame": "INSERT INTO juegos (nombre, plataforma, fecha_publicacion, categoria) VALUES ('Test Game', 'PC', '2024-01-01', 'Accion')",
+  "getGameCount": "SELECT COUNT(*) FROM juegos"
+}
