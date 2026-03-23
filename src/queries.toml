@@ -1,0 +1,5 @@
+getAllGames = "SELECT * FROM juego"
+getGameById = "SELECT * FROM juego WHERE id = :id"
+getGamesByPlatform = "SELECT * FROM juego WHERE plataforma = :plataforma"
+insertGame = "INSERT INTO juego (titulo, desarrollador, genero, plataforma, fecha_lanzamiento, precio, stock, puntuacion, descripcion, disponible) SELECT 'Demo Game Toml', 'DBComponent', 'Demo', 'PC', '2026-01-01', 0.00, 1, 10.0, 'Insertado por transaccion', true WHERE NOT EXISTS (SELECT 1 FROM juego WHERE titulo = 'Demo Game')"
+getGameCount = "SELECT COUNT(*) FROM juego"

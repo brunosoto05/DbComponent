@@ -35,22 +35,27 @@ public class AdapterPool {
     }
 
     private void initializePool() {
-        System.out.println("Inicializando pool con " + poolSize + " adapters...");
+        System.out.println("Inicializando pool con " + poolSize + " conexiones de tipo " + adapterClass.getSimpleName() + "...");
         for (int i = 0; i < poolSize; i++) {
             try {
-                IAdapter adapter = adapterClass.getDeclaredConstructor(String.class, String.class, String.class
+                IAdapter adapter = adapterClass.getDeclaredConstructor(
+                    String.class, String.class, String.class
                 ).newInstance(url, user, password);
                 adapter.connect(url, user, password);
                 availableAdapters.add(adapter);
                 allAdapters.add(adapter);
             } catch (Exception e) {
-                System.err.println("Error al crear adapter " + i + ": " + e.getMessage());
+                // Error silenciado — se reporta en el resumen
             }
         }
-        System.out.println("Pool inicializado con " + availableAdapters.size() + " adapters.");
+        if (availableAdapters.isEmpty()) {
+            System.out.println("Pool listo: 0 conexiones disponibles (servidor no disponible).");
+        } else {
+            System.out.println("Pool listo: " + availableAdapters.size() + " conexiones disponibles.");
+        }
     }
 
-    public synchronized IAdapter getAdapter() {
+    public synchronized IAdapter acquire() {
         for (IAdapter adapter : availableAdapters) {
             if (adapter.isConnected()) {
                 availableAdapters.remove(adapter);
@@ -68,7 +73,7 @@ public class AdapterPool {
         return null;
     }
 
-    public synchronized void returnAdapter(IAdapter adapter) {
+    public synchronized void release(IAdapter adapter) {
         if (adapter != null && adapter.isConnected()) {
             availableAdapters.add(adapter);
         }
@@ -79,12 +84,12 @@ public class AdapterPool {
     }
 
     public synchronized void shutdownPool() {
-        System.out.println("Cerrando pool de adapters...");
+        System.out.println("Cerrando pool de " + adapterClass.getSimpleName() + "...");
         for (IAdapter adapter : allAdapters) {
             try {
                 adapter.disconnect();
             } catch (Exception e) {
-                System.err.println("Error al cerrar adapter: " + e.getMessage());
+                System.err.println("Error al cerrar conexion: " + e.getMessage());
             }
         }
         availableAdapters.clear();

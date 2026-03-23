@@ -4,12 +4,14 @@ import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class App {
 
-    private static final String CONFIG_PATH = "config.json";
+    private static final String CONFIG_PATH  = "config.json";
+    private static final String QUERIES_PATH = "src/queries.properties"; 
     private static JsonObject config;
 
     public static void main(String[] args) {
@@ -41,7 +43,8 @@ public class App {
             PostgresAdapter.class,
             pg.get("url").getAsString(),
             pg.get("user").getAsString(),
-            pg.get("password").getAsString()
+            pg.get("password").getAsString(),
+            QUERIES_PATH  // queries como argumento
         );
 
         try {
@@ -52,6 +55,14 @@ public class App {
             for (Map<String, Object> game : games) {
                 Printer.row(i++, game.get("titulo") + " - " + game.get("plataforma"));
             }
+            System.out.println();
+
+            // Query con parametros
+            Printer.info("query", "getGameById (id=1)");
+            Map<String, Object> params = new HashMap<>();
+            params.put("id", 1);
+            List<Map<String, Object>> byId = (List<Map<String, Object>>) db.query("getGameById", params);
+            Printer.success("resultado: " + byId.get(0).get("titulo"));
             System.out.println();
 
             Printer.info("query", "getGameCount");
@@ -89,7 +100,8 @@ public class App {
             SQLiteAdapter.class,
             sq.get("url").getAsString(),
             sq.get("user").getAsString(),
-            sq.get("password").getAsString()
+            sq.get("password").getAsString(),
+            QUERIES_PATH  // mismo archivo de queries, diferente adapter
         );
 
         try {
@@ -123,7 +135,8 @@ public class App {
             MysqlAdapter.class,
             my.get("url").getAsString(),
             my.get("user").getAsString(),
-            my.get("password").getAsString()
+            my.get("password").getAsString(),
+            QUERIES_PATH
         );
 
         try {
